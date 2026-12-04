@@ -67,7 +67,7 @@ foreach ([
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
 	<meta name="robots" content="noindex" />
 	<title>Partner with the Hirt Family</title>
-	<meta name="description" content="Chris and Becca Hirt serve with Wycliffe Bible Translators and SIL Global, enabling Bible translation around the world." />
+	<meta name="description" content="Chris and Rebecca Hirt serve with Wycliffe Bible Translators and SIL Global, enabling Bible translation around the world." />
 	<link rel="preload" href="fonts/petrona-latin.woff2" as="font" type="font/woff2" crossorigin />
 	<link rel="preload" href="fonts/atkinson-hyperlegible-next-latin.woff2" as="font" type="font/woff2" crossorigin />
 	<style>
@@ -183,14 +183,15 @@ foreach ([
 
 		/* Hero */
 		.hero { padding-top: clamp(40px, 6vw, 80px); }
-		.hero .wrap { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(32px, 5vw, 64px); align-items: center; }
-		.hero-photo { position: relative; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); aspect-ratio: 6 / 5; background: var(--band); }
+		.hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(32px, 5vw, 64px); align-items: center; }
+		.hero-photo { position: relative; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); aspect-ratio: 4 / 5; max-height: 640px; margin-left: auto; width: 100%; background: var(--band); }
 		.hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 		.byline { margin: 1.5em 0 2em; padding-top: 1.1em; border-top: 1px solid var(--line); color: var(--muted); font-size: .98rem; line-height: 1.5; }
 		.byline strong { color: var(--ink); font-weight: 600; }
 		@media (max-width: 880px) {
 			.hero .wrap { grid-template-columns: 1fr; }
-			.hero-photo { order: -1; }
+			.hero-photo { order: -1; aspect-ratio: 1 / 1; max-height: none; }
+			.hero-photo img { object-position: center 55%; }
 		}
 
 		/* What we do: alternating photo and text rows */
@@ -342,7 +343,7 @@ foreach ([
 		<div class="wrap">
 			<div>
 				<h1>God&rsquo;s Word for <em>every</em> language.</h1>
-				<p class="lead">We&rsquo;re Chris and Becca Hirt. Through technology and member care, we help the people who are bringing Scripture to the languages still waiting for it.</p>
+				<p class="lead">We&rsquo;re Chris and Rebecca Hirt. Through technology and member care, we help the people who are bringing Scripture to the languages still waiting for it.</p>
 				<p class="byline">
 					<strong>Wycliffe Bible Translators &amp; SIL Global</strong><br />
 					Serving since 2010, now working worldwide from Grand Rapids, Michigan
@@ -353,7 +354,7 @@ foreach ([
 				</div>
 			</div>
 			<div class="hero-photo">
-				<img src="images/hero.jpg" alt="The Hirt family: Chris, Becca and their three kids, Luis, Lucas and Emalene" />
+				<img src="images/hero.jpg" alt="The Hirt family: Chris, Rebecca and their three kids, Luis, Lucas and Emalene, in and around a red truck taxi" />
 			</div>
 		</div>
 	</section>
@@ -377,11 +378,11 @@ foreach ([
 			</article>
 
 			<article class="person">
-				<div class="person-photo top"><img src="images/becca.jpg" alt="Becca Hirt" loading="lazy" /></div>
+				<div class="person-photo"><img src="images/rebecca.jpg" alt="Rebecca Hirt" loading="lazy" /></div>
 				<div>
-					<h3>Becca</h3>
+					<h3>Rebecca</h3>
 					<div class="role">Counselor &amp; consultant</div>
-					<p>Becca is a licensed professional counselor who cares for missionaries serving in cross-cultural ministry, and a consultant to the administrators who lead them.</p>
+					<p>Rebecca is a licensed professional counselor who cares for missionaries serving in cross-cultural ministry, and a consultant to the administrators who lead them.</p>
 					<p>Healthy people make for healthy teams, and healthy teams make for lasting work.</p>
 				</div>
 			</article>
@@ -492,7 +493,7 @@ foreach ([
 					<ul class="prayer">
 						<li>That God would raise up new leaders for our team and our organization.</li>
 						<li>For wisdom as Chris leads a large, global department.</li>
-						<li>For Becca as she cares for missionaries and the leaders who serve them.</li>
+						<li>For Rebecca as she cares for missionaries and the leaders who serve them.</li>
 						<li>For our kids to grow in wisdom and knowledge of the Lord, and to serve Him where they are.</li>
 						<li>For our continued adjustment to life in the US.</li>
 					</ul>

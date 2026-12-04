@@ -14,7 +14,7 @@ Two audiences, about equally:
 Both are mostly non-technical. Many will read on a phone after following a link from a newsletter or email.
 
 ## Product Purpose
-This is the partner page (hirtfamily.net/partner/) for Chris and Becca Hirt, missionaries with Wycliffe Bible Translators and SIL Global. It tells their current story and invites people to support it.
+This is the partner page (hirtfamily.net/partner/) for Chris and Rebecca Hirt, missionaries with Wycliffe Bible Translators and SIL Global. It tells their current story and invites people to support it.
 
 Success means:
 - **New monthly partners:** people give through the Wycliffe giving link.
@@ -25,7 +25,7 @@ Secondary aims: prayer, and recruiting conversations about joining the team.
 ## Positioning
 A personal, first-person invitation from one family, not an organizational appeal:
 - **Chris:** Director of Language Technology, leading a global team of 80+ people on six continents who build software for Bible translation and language development.
-- **Becca:** a licensed professional counselor who cares for missionaries and consults with their administrators.
+- **Rebecca:** a licensed professional counselor who cares for missionaries and consults with their administrators.
 - **Where:** they work remotely from Grand Rapids, Michigan.
 - **History:** they served in Thailand from 2010 to 2026.
 
@@ -53,7 +53,7 @@ A personal, first-person invitation from one family, not an organizational appea
 ## Evidence on Hand
 - **Family photo:** `partner/images/hero.jpg`. Higher-resolution versions are coming.
 - **Chris at work:** `partner/images/chris-desk.jpg`.
-- **Becca:** `partner/images/becca.jpg`.
+- **Rebecca:** `partner/images/rebecca.jpg`.
 - **Quotes from the November 2026 newsletter:**
   - The Bloom quote: "largest library of minority language materials in human history".
   - A note thanking the team for fonts for languages in India.

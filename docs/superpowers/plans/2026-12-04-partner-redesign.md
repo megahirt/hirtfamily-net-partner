@@ -33,7 +33,7 @@
   - Fields: `name`, `email` (type=email, required), `message`, `_subject`, and `_gotcha`.
 - **Join the team:** `mailto:chrisandbecca@hirtfamily.net`.
 - **Words to avoid:** no mention of WhatsApp, Thailand-as-current, the prayer calendar, or "Lymphoma" in headings.
-- **Photo filenames:** `images/hero.jpg`, `images/chris-desk.jpg`, `images/becca.jpg`.
+- **Photo filenames:** `images/hero.jpg`, `images/chris-desk.jpg`, `images/rebecca.jpg`.
 
 ## Review Focus
 1. **RSS feed unreachable or slow.** The page still renders quickly (curl timeout of 5s) and the "Our story" section is hidden. *Test in Task 1.*
@@ -82,10 +82,10 @@
 
 **Files:**
 - Replace: `partner/index.php`. Keep the old one as `partner/index.old.php` for reference; don't upload it.
-- Create: `partner/images/hero.jpg`, `partner/images/chris-desk.jpg`, `partner/images/becca.jpg` as placeholders.
+- Create: `partner/images/hero.jpg`, `partner/images/chris-desk.jpg`, `partner/images/rebecca.jpg` as placeholders.
   - `hero.jpg`: copy of `2025family.jpg`.
   - `chris-desk.jpg`: crop from the newsletter `part2.jpg`.
-  - `becca.jpg`: crop of Becca from the newsletter family photo.
+  - `rebecca.jpg`: crop of Rebecca from the newsletter family photo.
   - Use `sips` to make them.
 
 **Interfaces (consumes):** Task 1 functions via `require __DIR__.'/lib/feeds.php'`.

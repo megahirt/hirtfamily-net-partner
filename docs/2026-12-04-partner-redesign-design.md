@@ -1,7 +1,7 @@
 # Partner page redesign — design
 
 ## Why
-The page at hirtfamily.net/partner/ still describes a family living in Thailand doing field work. The Hirts now work remotely from Grand Rapids, MI. Chris is Director of Language Technology (80+ people, 6 continents), Chris has been cancer-free since Easter 2025, and Becca counsels missionaries and consults with administrators. The page needs new words and new things to feature. The tone is gratitude and opportunity, not struggle.
+The page at hirtfamily.net/partner/ still describes a family living in Thailand doing field work. The Hirts now work remotely from Grand Rapids, MI. Chris is Director of Language Technology (80+ people, 6 continents), Chris has been cancer-free since Easter 2025, and Rebecca counsels missionaries and consults with administrators. The page needs new words and new things to feature. The tone is gratitude and opportunity, not struggle.
 
 ## Goals
 - Tell the current story: what each of us does, where we're based, and why it matters now (languages still waiting, technology opening new doors).
@@ -24,7 +24,7 @@ The page at hirtfamily.net/partner/ still describes a family living in Thailand 
 1. **Hero:** family photo, "The Hirt Family", "Enabling Bible translation around the world", "Grand Rapids, MI · Wycliffe Bible Translators / SIL Global". Buttons: Partner with us, Our story.
 2. **What we do:** two cards.
    - Chris: Director of Language Technology. Leads 80+ people on 6 continents building tools such as Bloom, Paratext, Scripture App Builder and fonts. Uses the "Director's Desk" photo.
-   - Becca: counselor to missionaries and consultant to administrators.
+   - Rebecca: counselor to missionaries and consultant to administrators.
 3. **Why it matters:** the languages still waiting, plus a short line on how technology opens new doors (mobile, audio Bibles, literacy, print). Includes the Bloom quote and the India fonts quote from the November 2026 newsletter.
 4. **Partner with us:**
    - Give: the Wycliffe online link (primary) and check details (#284575).
@@ -36,7 +36,7 @@ The page at hirtfamily.net/partner/ still describes a family living in Thailand 
 
 ## Claude's calls (correct any of these)
 - **Fonts and look:** a serif display font with a clean sans for body text, warm neutral colors with one deep green accent (echoing the newsletter), and light and dark modes.
-- **Photos:** Chris will drop in higher-quality versions, so the layout is designed for large photos. The page uses three fixed names: `images/hero.jpg` (family), `images/chris-desk.jpg`, and `images/becca.jpg`. Until the real files arrive, placeholders are made from `2025family.jpg` and crops of the November 2026 newsletter.
+- **Photos:** Chris will drop in higher-quality versions, so the layout is designed for large photos. The page uses three fixed names: `images/hero.jpg` (family), `images/chris-desk.jpg`, and `images/rebecca.jpg`. Until the real files arrive, placeholders are made from `2025family.jpg` and crops of the November 2026 newsletter.
 - **"Help with Expenses" button:** dropped from the page. That page is a medical/transition appeal and the tone is now forward-looking. The blog still links to it.
 - **"Join the team":** a mailto to chrisandbecca@hirtfamily.net.
 - **Sign-up form (updated to current Formspree):**
