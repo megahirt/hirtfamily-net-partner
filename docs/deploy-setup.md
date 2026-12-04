@@ -30,36 +30,36 @@ ssh-keyscan -p YOUR_PORT YOUR_HOST
 
 This prints the server's public host key. It isn't a password or a secret. The workflow uses it to make sure it's talking to your real server before it sends the password. The `ssh-ed25519` line should match the fingerprint from step 1.
 
-### 3. Make the `production` environment and its settings
+### 3. Make the `release` environment and its settings
 
 ```bash
-gh api -X PUT repos/megahirt/hirtfamily-net-partner/environments/production
+gh api -X PUT repos/megahirt/hirtfamily-net-partner/environments/release
 ```
 
 ```bash
-gh secret set SFTP_HOST --env production --repo megahirt/hirtfamily-net-partner
+gh secret set SFTP_HOST --env release --repo megahirt/hirtfamily-net-partner
 ```
 
 ```bash
-gh secret set SFTP_USER --env production --repo megahirt/hirtfamily-net-partner
+gh secret set SFTP_USER --env release --repo megahirt/hirtfamily-net-partner
 ```
 
 ```bash
-gh secret set SFTP_PASSWORD --env production --repo megahirt/hirtfamily-net-partner
+gh secret set SFTP_PASSWORD --env release --repo megahirt/hirtfamily-net-partner
 ```
 
 ```bash
-gh variable set SFTP_PORT --env production --repo megahirt/hirtfamily-net-partner --body "YOUR_PORT"
+gh secret set SFTP_PORT --env release --repo megahirt/hirtfamily-net-partner
 ```
 
 ```bash
-ssh-keyscan -p YOUR_PORT YOUR_HOST 2>/dev/null | gh secret set SFTP_KNOWN_HOSTS --env production --repo megahirt/hirtfamily-net-partner
+ssh-keyscan -p YOUR_PORT YOUR_HOST 2>/dev/null | gh secret set SFTP_KNOWN_HOSTS --env release --repo megahirt/hirtfamily-net-partner
 ```
 
 `gh secret set` with no `--body` asks for the value, so it doesn't end up in your shell history. If you ever switch to an SSH key, set `SFTP_KEY` (the private key) instead of `SFTP_PASSWORD`.
 
 To limit deploys to `main` and version tags:
-1. Go to **Settings → Environments → production**.
+1. Go to **Settings → Environments → release**.
 2. Under **Deployment branches and tags**, choose **Selected branches and tags**.
 3. Add `main` and the tag pattern `v*`.
 
