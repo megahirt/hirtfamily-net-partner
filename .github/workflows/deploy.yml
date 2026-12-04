@@ -1,0 +1,219 @@
+# Deploy — hirtfamily.net/partner/
+#
+# Trigger: pushing a tag vX.Y.Z (e.g. v1.2.0) that points at a commit on
+# main.
+#
+#   git checkout main && git pull
+#   git tag v1.2.0 && git push origin v1.2.0
+#
+# Jobs:
+#   1. verify — the tag is vX.Y.Z and its commit is on main; every PHP file
+#               passes `php -l`; tests/feeds_test.php prints ok.
+#   2. deploy — lists the server folder, then uploads partner/ over SFTP into
+#               SFTP_REMOTE_DIR, writes version.txt next to index.php,
+#               then makes a GitHub Release for the tag.
+#
+# Upload only, never delete: files on the server that aren't in partner/
+# (old assets, anything else in the folder) are left alone. Remove those
+# by hand if you want them gone.
+#
+# Re-deploy or test by hand: Actions → Deploy → Run workflow, with a tag.
+# Tick "dry run" to see what would be uploaded without changing anything;
+# a dry run also accepts "main", to test the settings before the first tag.
+#
+#   gh workflow run deploy.yml -f tag=v1.2.0 -f dry_run=true
+#
+# Setup (docs/deploy-setup.md): the `production` environment holds
+#   secrets   SFTP_HOST, SFTP_USER, SFTP_KNOWN_HOSTS,
+#             SFTP_KEY (private key)  or  SFTP_PASSWORD
+#   variables SFTP_PORT (default 22), SFTP_REMOTE_DIR (default ".": the SFTP
+#             login lands right in the folder served as /partner)
+
+name: Deploy
+run-name: Deploy ${{ inputs.tag || github.ref_name }}${{ inputs.dry_run && ' (dry run)' || '' }}
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag to deploy, e.g. v1.2.0 (or main, for a dry run only)"
+        required: true
+      dry_run:
+        description: "Dry run: list what would be uploaded, change nothing"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+env:
+  TAG: ${{ inputs.tag || github.ref_name }}
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      sha: ${{ steps.version.outputs.sha }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          ref: ${{ env.TAG }}
+
+      - name: Check the tag is vX.Y.Z on main
+        id: version
+        env:
+          DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
+        run: |
+          # A dry run may use "main" before any tag exists, to test the settings.
+          if [ "$DRY_RUN" = "true" ] && [ "$TAG" = "main" ]; then
+            echo "version=0.0.0-dry-run" >> "$GITHUB_OUTPUT"
+            echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if ! [[ "$TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo "::error::Tag '$TAG' is not vX.Y.Z (e.g. v1.2.0, no leading zeros). Nothing deployed."
+            exit 1
+          fi
+          SHA=$(git rev-parse "refs/tags/$TAG^{commit}")
+          git fetch --no-tags origin main
+          if ! git merge-base --is-ancestor "$SHA" origin/main; then
+            echo "::error::Tag '$TAG' points at $SHA, which is not on main. Tag a commit on main."
+            exit 1
+          fi
+          echo "version=${TAG#v}" >> "$GITHUB_OUTPUT"
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+
+      - name: PHP syntax check and feed tests
+        run: |
+          php -v | head -1
+          find partner tools tests -name '*.php' -print0 | xargs -0 -n1 php -l
+          php tests/feeds_test.php
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: verify
+    environment:
+      name: production
+      url: https://hirtfamily.net/partner/
+    permissions:
+      contents: write   # create the GitHub Release
+    env:
+      VERSION: ${{ needs.verify.outputs.version }}
+      DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
+      SFTP_HOST: ${{ secrets.SFTP_HOST }}
+      SFTP_USER: ${{ secrets.SFTP_USER }}
+      SFTP_KEY: ${{ secrets.SFTP_KEY }}
+      SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+      SFTP_KNOWN_HOSTS: ${{ secrets.SFTP_KNOWN_HOSTS }}
+      SFTP_PORT: ${{ vars.SFTP_PORT || '22' }}
+      SFTP_REMOTE_DIR: ${{ vars.SFTP_REMOTE_DIR || '.' }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.verify.outputs.sha }}
+
+      - name: Check the settings
+        run: |
+          missing=""
+          for v in SFTP_HOST SFTP_USER SFTP_KNOWN_HOSTS; do
+            [ -n "${!v}" ] || missing="$missing $v"
+          done
+          [ -n "$SFTP_KEY$SFTP_PASSWORD" ] || missing="$missing SFTP_KEY-or-SFTP_PASSWORD"
+          if [ -n "$missing" ]; then
+            echo "::error::Not set in the production environment:$missing (docs/deploy-setup.md)"
+            exit 1
+          fi
+          case "$SFTP_REMOTE_DIR" in
+            .|*/partner|*/partner/|partner|partner/) ;;
+            *) echo "::error::SFTP_REMOTE_DIR is '$SFTP_REMOTE_DIR'; it must be . (the login folder) or end in /partner, so a wrong setting can't overwrite another folder."; exit 1 ;;
+          esac
+
+      - name: Stamp the version
+        run: |
+          printf '%s\n%s\n' "$VERSION" "${{ needs.verify.outputs.sha }}" > partner/version.txt
+          find partner -name .DS_Store -delete
+
+      - name: Set up the SFTP connection
+        # Writes ~/open.lftp (the lftp settings and the `open` command) for the
+        # next two steps. The password stays in LFTP_PASSWORD, never in a file.
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$SFTP_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          SSH="ssh -a -x -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts"   # lftp adds -p and -l itself
+          if [ -n "$SFTP_KEY" ]; then
+            printf '%s\n' "$SFTP_KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
+            SSH="$SSH -i $HOME/.ssh/deploy_key -o IdentitiesOnly=yes"
+          fi
+          cat > ~/open.lftp <<EOF
+          set cmd:fail-exit yes
+          set net:max-retries 2
+          set net:timeout 30
+          set sftp:auto-confirm no
+          set sftp:connect-program "$SSH"
+          open --env-password -u "$SFTP_USER" -p "$SFTP_PORT" "sftp://$SFTP_HOST"
+          EOF
+
+      - name: List the server folder before upload
+        env:
+          LFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD || 'unused' }}
+        run: |
+          lftp -c "
+            source $HOME/open.lftp
+            echo 'Logged in at:'
+            pwd
+            echo 'Contents of $SFTP_REMOTE_DIR:'
+            cls -la '$SFTP_REMOTE_DIR' || echo '(folder does not exist yet; a real deploy creates it)'
+          "
+
+      - name: Upload partner/ over SFTP
+        env:
+          LFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD || 'unused' }}
+        run: |
+          DRY=""; MKDIR="mkdir -p -f '$SFTP_REMOTE_DIR'"
+          if [ "$DRY_RUN" = "true" ]; then DRY="--dry-run"; MKDIR=""; fi
+          lftp -c "
+            source $HOME/open.lftp
+            $MKDIR
+            mirror --reverse --verbose $DRY --parallel=4 --no-perms partner/ '$SFTP_REMOTE_DIR'
+          "
+
+      - name: Remove the key file
+        if: always()
+        run: rm -f ~/.ssh/deploy_key ~/open.lftp
+
+      - name: Check the live page
+        if: env.DRY_RUN != 'true'
+        run: |
+          sleep 3
+          live=$(curl -fsS --max-time 20 "https://hirtfamily.net/partner/version.txt?$(date +%s)" | head -1)
+          echo "Live version: $live"
+          if [ "$live" != "$VERSION" ]; then
+            echo "::error::https://hirtfamily.net/partner/version.txt says '$live', expected $VERSION. Check SFTP_REMOTE_DIR points at the folder served as /partner."
+            exit 1
+          fi
+          curl -fsS --max-time 20 -o /dev/null -w "index.php: HTTP %{http_code}\n" https://hirtfamily.net/partner/
+
+      - name: Create the GitHub Release
+        if: env.DRY_RUN != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release $TAG already exists (a re-deploy)."
+          else
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag \
+              --title "$TAG" --generate-notes
+          fi
+          echo "Deployed $TAG to https://hirtfamily.net/partner/" >> "$GITHUB_STEP_SUMMARY"
