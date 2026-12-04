@@ -9,7 +9,7 @@
 # Jobs:
 #   1. verify — the tag is vX.Y.Z and its commit is on main; every PHP file
 #               passes `php -l`; tests/feeds_test.php prints ok.
-#   2. deploy — lists the server folder, then uploads partner/ over SFTP into
+#   2. deploy — lists the server folder, then uploads partner/ over FTPS or SFTP into
 #               SFTP_REMOTE_DIR, writes version.txt next to index.php,
 #               then makes a GitHub Release for the tag.
 #
@@ -24,7 +24,8 @@
 #   gh workflow run deploy.yml -f tag=v1.2.0 -f dry_run=true
 #
 # Setup (docs/deploy-setup.md): the `release` environment holds
-#   secrets   SFTP_HOST, SFTP_USER, SFTP_KNOWN_HOSTS,
+#   Port 21 means FTPS (FTP over TLS, certificate checked); other ports SFTP.
+#   secrets   SFTP_HOST, SFTP_USER, SFTP_KNOWN_HOSTS (SFTP only),
 #             SFTP_KEY (private key)  or  SFTP_PASSWORD
 #             SFTP_PORT (secret or variable; default 22)
 #   variable  SFTP_REMOTE_DIR (optional; default ".": the SFTP login
@@ -127,7 +128,11 @@ jobs:
       - name: Check the settings
         run: |
           missing=""
-          for v in SFTP_HOST SFTP_USER SFTP_KNOWN_HOSTS; do
+          required="SFTP_HOST SFTP_USER"
+          # Port 21 is FTPS (FTP over TLS, certificate checked); anything else is SFTP,
+          # which needs the server's SSH host key.
+          [ "$SFTP_PORT" = "21" ] || required="$required SFTP_KNOWN_HOSTS"
+          for v in $required; do
             [ -n "${!v}" ] || missing="$missing $v"
           done
           [ -n "$SFTP_KEY$SFTP_PASSWORD" ] || missing="$missing SFTP_KEY-or-SFTP_PASSWORD"
@@ -145,11 +150,29 @@ jobs:
           printf '%s\n%s\n' "$VERSION" "${{ needs.verify.outputs.sha }}" > partner/version.txt
           find partner -name .DS_Store -delete
 
-      - name: Set up the SFTP connection
+      - name: Set up the connection
         # Writes ~/open.lftp (the lftp settings and the `open` command) for the
         # next two steps. The password stays in LFTP_PASSWORD, never in a file.
+        #   Port 21: FTPS. TLS is required for login and data, and the server's
+        #            certificate must be valid for SFTP_HOST (on InterServer, the
+        #            server's own name, e.g. webhosting2047.is.cc).
+        #   Others:  SFTP, with the host key pinned by SFTP_KNOWN_HOSTS.
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+          if [ "$SFTP_PORT" = "21" ]; then
+            cat > ~/open.lftp <<EOF
+          set cmd:fail-exit yes
+          set net:max-retries 2
+          set net:timeout 30
+          set ftp:ssl-force yes
+          set ftp:ssl-protect-data yes
+          set ftp:ssl-protect-list yes
+          set ssl:verify-certificate yes
+          set ftp:passive-mode yes
+          open --env-password -u "$SFTP_USER" -p 21 "ftp://$SFTP_HOST"
+          EOF
+            exit 0
+          fi
           mkdir -p ~/.ssh && chmod 700 ~/.ssh
           printf '%s\n' "$SFTP_KNOWN_HOSTS" > ~/.ssh/known_hosts
           SSH="ssh -a -x -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts"   # lftp adds -p and -l itself
@@ -178,7 +201,7 @@ jobs:
             cls -la '$SFTP_REMOTE_DIR' || echo '(folder does not exist yet; a real deploy creates it)'
           "
 
-      - name: Upload partner/ over SFTP
+      - name: Upload partner/
         env:
           LFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD || 'unused' }}
         run: |

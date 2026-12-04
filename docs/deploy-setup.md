@@ -10,6 +10,26 @@ The upload only adds and overwrites files; it never deletes anything on the serv
 
 ## One-time setup
 
+### FTPS on port 21 (what this site uses)
+
+The hirtfamily.net FTP account opens right in the partner folder, which makes it the safest login to keep in GitHub. With `SFTP_PORT` set to `21`, the workflow uses FTPS: FTP with TLS required for the password and every file, and the server's certificate checked.
+
+That certificate is issued to InterServer's name for the server, `webhosting2047.is.cc`, not to `ftp.hirtfamily.net`. Both names reach the same machine (same SSH host key). So set `SFTP_HOST` to `webhosting2047.is.cc`, or the certificate check fails. `SFTP_KNOWN_HOSTS` isn't needed for FTPS.
+
+```bash
+gh secret set SFTP_HOST --env release --repo megahirt/hirtfamily-net-partner --body webhosting2047.is.cc
+```
+
+If InterServer moves the site to another server, the certificate name changes. To see the new name:
+
+```bash
+echo | openssl s_client -starttls ftp -connect ftp.hirtfamily.net:21 2>/dev/null | openssl x509 -noout -subject
+```
+
+The SFTP steps below are for using port 22 instead.
+
+### SFTP (port 22)
+
 The SFTP login lands right in the folder served as hirtfamily.net/partner/, so the workflow uploads into the login folder itself. If that ever changes, set the variable `SFTP_REMOTE_DIR` to the path from the login folder. It must end in `partner`, so a wrong setting can't overwrite another folder.
 
 Replace `YOUR_HOST` and `YOUR_PORT` below with your SFTP host and port.
