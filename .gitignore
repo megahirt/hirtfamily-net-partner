@@ -1,0 +1,8 @@
+# Old site files, kept locally for reference only
+old/
+
+# Local tool settings and caches
+.claude/
+.impeccable/*
+!.impeccable/config.json
+.DS_Store
