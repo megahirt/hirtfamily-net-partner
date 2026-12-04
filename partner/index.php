@@ -50,7 +50,23 @@ $quotes = [
 	['Seeing Scripture come to life in a community’s heart language — and witnessing their joy when they read it fluently for the first time — reminds us daily why this work matters.', 'Survey respondent'],
 ];
 
-// Partner logos: shown in the footer once the files are dropped into images/.
+// Thailand gallery: every .jpg in images/thailand/, in filename order. Add a caption below by filename.
+$thailand_captions = [
+	'01-village-visit.jpg' => 'A village visit, back when our kids were little',
+	'02-rebecca-at-the-market.jpg' => 'Rebecca at the local market in strawberry season',
+	'03-bible-app.jpg' => 'Chris installing a Bible app onto people’s phones',
+	'04-rice-fields.jpg' => 'Planting rice by hand',
+	'05-family-bike-ride.jpg' => 'You can’t buy happiness, but you can ride bikes as a family. And that’s pretty close.',
+	'06-samoeng.jpg' => 'At the top of the climb to Samoeng',
+	'07-lily-pond.jpg' => 'Giant water lilies',
+];
+$thailand = [];
+foreach (glob(__DIR__ . '/images/thailand/*.jpg') ?: [] as $file) {
+	$name = basename($file);
+	$thailand[] = ['images/thailand/' . $name, isset($thailand_captions[$name]) ? $thailand_captions[$name] : ''];
+}
+
+// Partner logos (images/wycliffe-logo.png, images/sil-logo.png), shown in the hero byline.
 $logos = [];
 foreach ([
 	['wycliffe-logo', 'Wycliffe Bible Translators', 'https://www.wycliffe.org/'],
@@ -186,6 +202,7 @@ foreach ([
 		.hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(32px, 5vw, 64px); align-items: center; }
 		.hero-photo { position: relative; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); aspect-ratio: 4 / 5; max-height: 640px; margin-left: auto; width: 100%; background: var(--band); }
 		.hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+		.byline p { margin: 0; }
 		.byline { margin: 1.5em 0 2em; padding-top: 1.1em; border-top: 1px solid var(--line); color: var(--muted); font-size: .98rem; line-height: 1.5; }
 		.byline strong { color: var(--ink); font-weight: 600; }
 		@media (max-width: 880px) {
@@ -207,7 +224,8 @@ foreach ([
 		.role { color: var(--plum); font-family: var(--serif); font-style: italic; font-size: 1.2rem; margin-bottom: .9em; }
 		.person .quote { font-family: var(--serif); font-style: italic; font-size: 1.15rem; color: var(--muted); }
 		.tools { color: var(--muted); font-size: .95rem; }
-		.tools strong { color: var(--ink); font-weight: 600; }
+		.tools a { color: var(--ink); font-weight: 600; text-decoration-color: var(--green); }
+		.tools a:hover { color: var(--green); }
 		@media (max-width: 760px) {
 			.person { grid-template-columns: 1fr; }
 			.person:nth-of-type(even) .person-photo { order: 0; }
@@ -219,6 +237,10 @@ foreach ([
 		figure.voice blockquote { margin: 0; font-family: var(--serif); font-size: 1.3rem; line-height: 1.4; }
 		figure.voice blockquote::before { content: "\201C"; display: block; font-size: 3.4rem; line-height: .6; height: .35em; color: var(--plum); }
 		figure.voice figcaption { color: var(--muted); font-size: .92rem; margin-top: .9em; }
+		.verse { margin: 2em 0 0; }
+		.verse blockquote { margin: 0; font-family: var(--serif); font-size: 1.35rem; font-weight: 500; line-height: 1.4; text-wrap: balance; }
+		.verse blockquote em { color: var(--plum); }
+		.verse figcaption { margin-top: .6em; color: var(--muted); font-size: .92rem; }
 		@media (max-width: 880px) { .why .wrap { grid-template-columns: 1fr; } }
 
 		/* Impact */
@@ -277,6 +299,31 @@ foreach ([
 		.join .btn { background: var(--plum-ink); color: var(--plum); border-color: var(--plum-ink); }
 		@media (max-width: 760px) { .join .box { grid-template-columns: 1fr; } }
 
+		/* Thailand */
+		.thailand { background: var(--band); }
+		.thailand .wrap { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(32px, 5vw, 64px); align-items: center; }
+		.gallery { position: relative; }
+		.slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; border-radius: var(--radius); box-shadow: var(--shadow); scrollbar-width: none; background: var(--line); }
+		.slides::-webkit-scrollbar { display: none; }
+		@media (prefers-reduced-motion: reduce) { .slides { scroll-behavior: auto; } }
+		.slides figure { flex: 0 0 100%; margin: 0; scroll-snap-align: start; position: relative; aspect-ratio: 3 / 2; }
+		.slides img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+		.slides figcaption {
+			position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 20px 16px; color: #fff; font-size: .95rem;
+			background: linear-gradient(to top, rgba(10, 16, 13, .72), rgba(10, 16, 13, 0));
+		}
+		.gallery-nav { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; }
+		.gallery-nav[hidden] { display: none; }
+		.gallery-count { color: var(--muted); font-size: .92rem; font-variant-numeric: tabular-nums; }
+		.gallery-buttons { display: flex; gap: 10px; }
+		.gallery-buttons button {
+			width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+			display: grid; place-items: center; cursor: pointer; transition: border-color .15s, color .15s;
+		}
+		.gallery-buttons button:hover { border-color: var(--green); color: var(--green); }
+		.gallery-buttons button[disabled] { opacity: .4; cursor: default; border-color: var(--line); color: var(--ink); }
+		@media (max-width: 880px) { .thailand .wrap { grid-template-columns: 1fr; } }
+
 		/* Story and newsletters */
 		.section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px 32px; margin-bottom: 36px; }
 		.section-head p { margin: 0; max-width: 54ch; }
@@ -317,10 +364,20 @@ foreach ([
 		.form-msg.err { background: #fdf0ee; border-color: #d9a59c; color: #7d2618; }
 		@media (prefers-color-scheme: dark) { .form-msg.err { background: #331c18; border-color: #6e3a31; color: #f3bdb2; } }
 
+		/* Featured verse */
+		.verse-band { text-align: center; padding: clamp(72px, 10vw, 120px) 0; }
+		.verse-band blockquote { margin: 0 auto; max-width: 30ch; font-family: var(--serif); font-size: clamp(1.6rem, 3.6vw, 2.5rem); font-weight: 500; line-height: 1.3; letter-spacing: -.01em; text-wrap: balance; }
+		.verse-band blockquote em { color: var(--plum); }
+		.verse-band cite { display: block; margin-top: 1.4em; font-style: normal; color: var(--muted); font-size: .95rem; letter-spacing: .02em; }
+
 		footer.site { padding: 40px 0 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: .92rem; }
 		footer.site .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
-		.logos { display: flex; align-items: center; gap: 28px; }
-		.logos img { height: 40px; width: auto; }
+		.logos { display: flex; align-items: center; gap: 24px; margin-bottom: 14px; }
+		.logos a { display: block; }
+		.logos img { height: 34px; width: auto; }
+		/* The Wycliffe logo file is white: show it in ink on light backgrounds. */
+		.logo-wycliffe-logo img { height: 30px; filter: brightness(0); opacity: .85; }
+		@media (prefers-color-scheme: dark) { .logo-wycliffe-logo img { filter: none; opacity: 1; } }
 	</style>
 </head>
 <body>
@@ -343,11 +400,18 @@ foreach ([
 		<div class="wrap">
 			<div>
 				<h1>God&rsquo;s Word for <em>every</em> language.</h1>
-				<p class="lead">We&rsquo;re Chris and Rebecca Hirt. Through technology and member care, we help the people who are bringing Scripture to the languages still waiting for it.</p>
-				<p class="byline">
-					<strong>Wycliffe Bible Translators &amp; SIL Global</strong><br />
-					Serving since 2010, now working worldwide from Grand Rapids, Michigan
-				</p>
+				<p class="lead">We&rsquo;re Chris and Rebecca Hirt. Our shared passion is seeing lives transformed by the Gospel. Through counseling and language technology, we work to make God&rsquo;s truth more accessible and its life-changing impact more far-reaching.</p>
+				<div class="byline">
+					<?php if ($logos): ?>
+					<div class="logos">
+						<?php foreach ($logos as $l): ?>
+						<a href="<?= h($l[2]) ?>" class="logo-<?= h(pathinfo($l[0], PATHINFO_FILENAME)) ?>"><img src="<?= h($l[0]) ?>" alt="<?= h($l[1]) ?>" /></a>
+						<?php endforeach; ?>
+					</div>
+					<?php endif; ?>
+					<p><strong>Wycliffe Bible Translators &amp; SIL Global</strong><br />
+					Serving since 2010, now working worldwide from Grand Rapids, Michigan</p>
+				</div>
 				<div class="actions">
 					<a class="btn" href="#partner">Partner with us</a>
 					<a class="btn ghost" href="#what">What we do</a>
@@ -363,7 +427,7 @@ foreach ([
 		<div class="wrap">
 			<div class="prose">
 				<h2>Two roles, <em>one mission</em></h2>
-				<p class="lead">We both serve with Wycliffe and SIL, working remotely with teams around the globe. We love what we do.</p>
+				<p class="lead">We serve with Wycliffe and SIL Global, working remotely with team members around the world. We love being a part of what God is doing!</p>
 			</div>
 
 			<article class="person">
@@ -373,7 +437,7 @@ foreach ([
 					<div class="role">Director of Language Technology</div>
 					<p>Chris leads a global team of more than 80 people on six continents who build the software behind Bible translation and language development: tools that help translators work faster and put Scripture into people&rsquo;s hands in print, on phones and in audio.</p>
 					<p class="quote">&ldquo;Almost every meeting I have begins with prayer. We depend on God for every day&rsquo;s work.&rdquo;</p>
-					<p class="tools">The team&rsquo;s tools include <strong>Paratext</strong>, <strong>Bloom</strong>, <strong>Scripture App Builder</strong>, and fonts and keyboards for the world&rsquo;s writing systems.</p>
+					<p class="tools">The team&rsquo;s tools include <a href="https://paratext.org/">Paratext</a>, <a href="https://bloomlibrary.org/">Bloom</a>, <a href="https://software.sil.org/scriptureappbuilder/">Scripture App Builder</a>, and <a href="https://software.sil.org/fonts/">fonts</a> and <a href="https://keyman.com/">keyboards</a> for the world&rsquo;s writing systems.</p>
 				</div>
 			</article>
 
@@ -395,6 +459,10 @@ foreach ([
 				<h2>The work isn&rsquo;t finished, and <em>the doors are wide open</em></h2>
 				<p>Thousands of languages still don&rsquo;t have God&rsquo;s Word in a form their speakers can understand. Technology is changing fast, and that opens new ways to reach people: Scripture on mobile phones, audio Bibles for oral communities, early reader books that build literacy, and fonts that let a language be printed for the first time.</p>
 				<p>Our goal is to glorify God through lives changed by the Gospel in the languages of minority peoples. It takes a team, and the Holy Spirit, to accomplish this great task.</p>
+				<figure class="verse">
+					<blockquote>&ldquo;The grass withers, the flower fades, but the word of our God <em>will stand forever</em>.&rdquo;</blockquote>
+					<figcaption>Isaiah 40:8 (ESV)</figcaption>
+				</figure>
 			</div>
 			<div>
 				<figure class="voice">
@@ -473,8 +541,8 @@ foreach ([
 	<section class="partner" id="partner">
 		<div class="wrap">
 			<div class="prose">
-				<h2>You are <em>part of the team</em></h2>
-				<p class="lead">It&rsquo;s a privilege to be sent by you. Our ministry is funded by individuals and families who give and pray, and we couldn&rsquo;t do this work without you.</p>
+				<h2>Thank you for <em>sending us</em></h2>
+				<p class="lead">Our ministry is funded by individuals and families who give and pray, and we couldn&rsquo;t do this work without you.</p>
 			</div>
 
 			<div class="partner-grid">
@@ -514,13 +582,51 @@ foreach ([
 		</div>
 	</section>
 
+	<?php if ($thailand): ?>
+	<section class="thailand" id="thailand">
+		<div class="wrap">
+			<div class="prose">
+				<h2>Fourteen years <em>in Thailand</em></h2>
+				<p class="lead">We&rsquo;re so thankful for the 14 years we had in Thailand, joining God in the incredible work He&rsquo;s doing in Southeast Asia.</p>
+				<p>Thailand is home to our family, and we&rsquo;ll miss it. But we clearly see God&rsquo;s hand, and His grace, in bringing us back for a new chapter in Michigan.</p>
+			</div>
+			<div class="gallery" id="gallery">
+				<div class="slides" id="slides" tabindex="0" aria-label="Photos from our years in Thailand">
+					<?php foreach ($thailand as $i => $photo): ?>
+					<figure>
+						<img src="<?= h($photo[0]) ?>" alt="<?= h($photo[1] !== '' ? $photo[1] : 'Our family in Thailand') ?>" loading="lazy" />
+						<?php if ($photo[1] !== ''): ?><figcaption><?= h($photo[1]) ?></figcaption><?php endif; ?>
+					</figure>
+					<?php endforeach; ?>
+				</div>
+				<?php if (count($thailand) > 1): ?>
+				<div class="gallery-nav" hidden>
+					<span class="gallery-count" aria-live="polite"><span id="gallery-at">1</span> of <?= count($thailand) ?></span>
+					<div class="gallery-buttons">
+						<button type="button" id="gallery-prev" aria-label="Previous photo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+						<button type="button" id="gallery-next" aria-label="Next photo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+					</div>
+				</div>
+				<?php endif; ?>
+			</div>
+		</div>
+	</section>
+	<?php endif; ?>
+
+	<section class="verse-band" aria-label="Revelation 7:9">
+		<div class="wrap">
+			<blockquote>&ldquo;After this I looked, and behold, a great multitude that no one could number, from every nation, from all tribes and peoples and <em>languages</em>, standing before the throne and before the Lamb&hellip;&rdquo;</blockquote>
+			<cite>Revelation 7:9 (ESV)</cite>
+		</div>
+	</section>
+
 	<?php if ($posts): ?>
 	<section class="story" id="story">
 		<div class="wrap">
 			<div class="section-head">
 				<div>
-					<h2>Our story, <em>from the blog</em></h2>
-					<p class="muted">After walking through cancer twice, Chris is cancer-free, and we&rsquo;re grateful every day. God has written so much into this story; read along.</p>
+					<h2>God is <em>writing this story</em></h2>
+					<p class="muted">After walking through cancer twice, Chris is cancer-free, and we&rsquo;re grateful every day. Read along on the blog.</p>
 				</div>
 				<a class="btn ghost" href="https://hirtfamily.net/chris/">Read the blog</a>
 			</div>
@@ -590,13 +696,6 @@ foreach ([
 <footer class="site">
 	<div class="wrap">
 		<span>&copy; <?= date('Y') ?> Chris and Rebecca Hirt &middot; Serving with Wycliffe Bible Translators and SIL Global</span>
-		<?php if ($logos): ?>
-		<div class="logos">
-			<?php foreach ($logos as $l): ?>
-			<a href="<?= h($l[2]) ?>"><img src="<?= h($l[0]) ?>" alt="<?= h($l[1]) ?>" /></a>
-			<?php endforeach; ?>
-		</div>
-		<?php endif; ?>
 	</div>
 </footer>
 
@@ -728,6 +827,43 @@ foreach ([
 })();
 </script>
 <?php endif; ?>
+
+<script>
+(function () {
+	// Thailand gallery: swipe or scroll the photos; the arrows step one photo at a time.
+	var track = document.getElementById('slides');
+	var nav = document.querySelector('.gallery-nav');
+	if (!track || !nav) return;
+	var slides = track.children, at = document.getElementById('gallery-at');
+	var prev = document.getElementById('gallery-prev'), next = document.getElementById('gallery-next');
+	nav.hidden = false;
+	var cur = 0;
+	function show(i) {
+		cur = i;
+		at.textContent = i + 1;
+		prev.disabled = i === 0;
+		next.disabled = i === slides.length - 1;
+	}
+	function go(i) {
+		i = Math.max(0, Math.min(slides.length - 1, i));
+		show(i);
+		track.scrollTo({ left: i * track.clientWidth });
+	}
+	prev.addEventListener('click', function () { go(cur - 1); });
+	next.addEventListener('click', function () { go(cur + 1); });
+	track.addEventListener('keydown', function (e) {
+		if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+		if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+	});
+	// After a swipe settles, sync the counter to the photo in view.
+	var t;
+	track.addEventListener('scroll', function () {
+		clearTimeout(t);
+		t = setTimeout(function () { show(Math.round(track.scrollLeft / track.clientWidth)); }, 120);
+	});
+	show(0);
+})();
+</script>
 
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-R4JHL5D745"></script>
