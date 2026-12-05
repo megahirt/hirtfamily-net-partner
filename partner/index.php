@@ -292,7 +292,7 @@ foreach ([
 		.partner-head { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(28px, 5vw, 56px); align-items: center; }
 		@media (max-width: 880px) { .partner-head { grid-template-columns: 1fr; } }
 		.give {
-			display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(24px, 4vw, 48px); align-items: center; margin-top: clamp(40px, 6vw, 64px);
+			display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(24px, 4vw, 48px); align-items: center;
 			background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(24px, 4vw, 36px); box-shadow: var(--shadow);
 		}
 		.check { border-left: 1px solid var(--line); padding-left: clamp(24px, 4vw, 48px); font-size: .96rem; color: var(--muted); }
@@ -300,6 +300,12 @@ foreach ([
 			.give { grid-template-columns: 1fr; }
 			.check { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 18px; }
 		}
+		.give-row { display: grid; grid-template-columns: 1fr 300px; gap: 24px; align-items: stretch; margin-top: clamp(40px, 6vw, 64px); }
+		.budget { background: var(--plum-soft); border: 1px solid var(--plum-line); border-radius: var(--radius); padding: 24px 26px; font-size: .9rem; line-height: 1.55; color: var(--muted); }
+		.budget h3 { font-size: 1.15rem; color: var(--ink); margin-bottom: .6em; }
+		.budget p { margin: 0 0 .8em; }
+		.budget p:last-child { margin-bottom: 0; color: var(--ink); }
+		@media (max-width: 1000px) { .give-row { grid-template-columns: 1fr; } }
 		.check address { font-style: normal; font-weight: 600; color: var(--ink); margin: .25em 0 .75em; }
 		.prayer { list-style: none; padding: 0; margin: 0; }
 		.prayer li { padding: 14px 0; border-bottom: 1px solid var(--line); }
@@ -414,6 +420,7 @@ foreach ([
 		/* The Wycliffe logo file is white: show it in ink on light backgrounds. */
 		.logo-wycliffe-logo img { height: 30px; filter: brightness(0); opacity: .85; }
 		.give h3 { font-size: clamp(2rem, 4.2vw, 2.9rem); }
+		#give { scroll-margin-top: 20px; }
 		.give-action { display: flex; align-items: center; flex-wrap: wrap; gap: 16px clamp(20px, 3vw, 32px); }
 		.give-logo { display: block; height: 48px; width: auto; filter: brightness(0); opacity: .85; }
 		@media (prefers-color-scheme: dark) { .logo-wycliffe-logo img, .give-logo { filter: none; opacity: 1; } }
@@ -428,7 +435,7 @@ foreach ([
 			<a href="#what">What we do</a>
 			<a href="#story">Our story</a>
 			<a href="#newsletters">Newsletters</a>
-			<a class="btn" href="#partner">Partner with us</a>
+			<a class="btn" href="#give">Partner with us</a>
 		</nav>
 	</div>
 </header>
@@ -451,7 +458,7 @@ foreach ([
 					<p>Serving since 2010, now working worldwide from Grand Rapids, Michigan</p>
 				</div>
 				<div class="actions">
-					<a class="btn" href="#partner">Partner with us</a>
+					<a class="btn" href="#give">Partner with us</a>
 					<a class="btn ghost" href="#what">What we do</a>
 				</div>
 			</div>
@@ -604,20 +611,27 @@ foreach ([
 					<figcaption>Sharing about our ministry at church</figcaption>
 				</figure>
 			</div>
-			<div class="give">
-				<div>
-					<h3>Give</h3>
-					<p>Gifts are tax-deductible and go to our ministry through Wycliffe Bible Translators.</p>
-					<div class="give-action">
-						<a class="btn" href="<?= h($give_url) ?>">Give securely online</a>
-						<img class="give-logo" src="images/wycliffe-logo.svg" alt="Wycliffe Bible Translators" />
+			<div class="give-row">
+				<div class="give" id="give">
+					<div>
+						<h3>Give</h3>
+						<p>Gifts are tax-deductible and go to our ministry through Wycliffe Bible Translators.</p>
+						<div class="give-action">
+							<a class="btn" href="<?= h($give_url) ?>">Give securely online</a>
+							<img class="give-logo" src="images/wycliffe-logo.svg" alt="Wycliffe Bible Translators" />
+						</div>
+					</div>
+					<div class="check">
+						Or mail a check to:
+						<address>Wycliffe Bible Translators<br />P.O. Box 628200<br />Orlando, FL 32862</address>
+						Please include a note: &ldquo;Preference for the Wycliffe ministry of Chris and Rebecca Hirt, #284575.&rdquo;
 					</div>
 				</div>
-				<div class="check">
-					Or mail a check to:
-					<address>Wycliffe Bible Translators<br />P.O. Box 628200<br />Orlando, FL 32862</address>
-					Please include a note: &ldquo;Preference for the Wycliffe ministry of Chris and Rebecca Hirt, #284575.&rdquo;
-				</div>
+				<aside class="budget" aria-labelledby="budget-title">
+					<h3 id="budget-title">Wycliffe Ministry Budget</h3>
+					<p>Wycliffe sets a monthly budget for each member, based on family size and where they serve. It covers ministry expenses, insurance and retirement, Social Security and taxes, and Wycliffe&rsquo;s administrative costs. What&rsquo;s left is our take-home pay.</p>
+					<p>Your gifts are what keep us in this work.</p>
+				</aside>
 			</div>
 		</div>
 	</section>
@@ -682,7 +696,7 @@ foreach ([
 			<div class="section-head">
 				<div>
 					<h2>God is <em>writing this story</em></h2>
-					<p class="muted">After walking through cancer twice, Chris is cancer-free, and we&rsquo;re grateful every day. Read along on the blog.</p>
+					<p class="muted">After walking through cancer twice, Chris is cancer-free, and we&rsquo;re grateful every day.</p>
 				</div>
 				<a class="btn ghost" href="https://hirtfamily.net/chris/">Read the blog</a>
 			</div>
