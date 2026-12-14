@@ -74,6 +74,26 @@ foreach ([
 		if (is_file(__DIR__ . "/images/{$l[0]}.$ext")) { $logos[] = ["images/{$l[0]}.$ext", $l[1], $l[2]]; break; }
 	}
 }
+
+// Organizations that use these tools (sources: SIL App Catalogue, Paratext Alliance).
+// Drop a logo at images/orgs/<slug>.svg or .png and it replaces the name.
+$orgs = [];
+foreach ([
+	['faith-comes-by-hearing', 'Faith Comes By Hearing'],
+	['biblica', 'Biblica'],
+	['united-bible-societies', 'United Bible Societies'],
+	['seed-company', 'Seed Company'],
+	['pioneer-bible-translators', 'Pioneer Bible Translators'],
+	['bible-league', 'Bible League International'],
+	['cru', 'Cru'],
+	['om', 'OM'],
+] as $o) {
+	$img = '';
+	foreach (['svg', 'png'] as $ext) {
+		if (is_file(__DIR__ . "/images/orgs/{$o[0]}.$ext")) { $img = "images/orgs/{$o[0]}.$ext"; break; }
+	}
+	$orgs[] = [$o[1], $img];
+}
 ?><!DOCTYPE html>
 <html lang="en">
 <head>
@@ -201,6 +221,10 @@ foreach ([
 		.hero-photo { position: relative; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); aspect-ratio: 4 / 5; max-height: 640px; margin-left: auto; width: 100%; background: var(--band); }
 		.hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 		.byline p { margin: 0; }
+		.byline { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
+		.byline .logos { margin-bottom: 0; }
+		.byline .since { padding-left: 28px; border-left: 1px solid var(--line); font-family: var(--serif); font-size: clamp(1.15rem, 2vw, 1.35rem); font-weight: 500; color: var(--ink); white-space: nowrap; }
+		@media (max-width: 420px) { .byline .since { padding-left: 0; border-left: 0; } }
 		.byline { margin: 1.5em 0 2em; padding-top: 1.1em; border-top: 1px solid var(--line); color: var(--muted); font-size: .98rem; line-height: 1.5; }
 		@media (max-width: 880px) {
 			.hero .wrap { grid-template-columns: 1fr; }
@@ -285,6 +309,11 @@ foreach ([
 		.dots button::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--plum-line); transition: background .2s, transform .2s; }
 		.dots button[aria-current="true"]::before { background: var(--plum); transform: scale(1.2); }
 		.source { font-size: .85rem; color: var(--muted); margin-top: 28px; }
+		.used-by { margin-top: clamp(40px, 6vw, 64px); padding-top: 28px; border-top: 1px solid var(--line); text-align: center; }
+		.used-by p { margin: 0 0 18px; color: var(--muted); font-size: .9rem; letter-spacing: .02em; }
+		.used-by ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px clamp(24px, 4vw, 44px); }
+		.used-by li { font-family: var(--serif); font-size: clamp(1.05rem, 1.8vw, 1.3rem); font-weight: 500; color: var(--ink); white-space: nowrap; }
+		.used-by img { display: block; height: 36px; width: auto; max-width: 160px; object-fit: contain; }
 		@media (max-width: 880px) { .impact-grid { grid-template-columns: 1fr; } }
 
 		/* Partner */
@@ -446,7 +475,7 @@ foreach ([
 		<div class="wrap">
 			<div>
 				<h1>God&rsquo;s Word for <em>every</em> language.</h1>
-				<p class="lead">We&rsquo;re Chris and Rebecca Hirt. Our shared passion is seeing lives transformed by the Gospel. Through counseling and language technology, we work to make God&rsquo;s truth more accessible and its life-changing impact more far-reaching.</p>
+				<p class="lead">We&rsquo;re Chris and Rebecca Hirt. Our shared passion is seeing lives transformed by access to the Gospel. Through counseling and language technology, we work to make God&rsquo;s truth accessible and its impact far-reaching.</p>
 				<div class="byline">
 					<?php if ($logos): ?>
 					<div class="logos">
@@ -455,7 +484,7 @@ foreach ([
 						<?php endforeach; ?>
 					</div>
 					<?php endif; ?>
-					<p>Serving since 2010, now working worldwide from Grand Rapids, Michigan</p>
+					<p class="since">Serving since 2008</p>
 				</div>
 				<div class="actions">
 					<a class="btn" href="#give">Partner with us</a>
@@ -472,7 +501,6 @@ foreach ([
 		<div class="wrap">
 			<div class="prose">
 				<h2>Two roles, <em>one mission</em></h2>
-				<p class="lead">We serve with Wycliffe and SIL Global, working remotely with team members around the world. We love being a part of what God is doing!</p>
 			</div>
 
 			<article class="person">
@@ -593,6 +621,14 @@ foreach ([
 					</div>
 					<div class="dots" hidden></div>
 				</div>
+			</div>
+			<div class="used-by">
+				<p>Organizations using these tools include</p>
+				<ul>
+					<?php foreach ($orgs as $o): ?>
+					<li><?php if ($o[1]): ?><img src="<?= h($o[1]) ?>" alt="<?= h($o[0]) ?>" loading="lazy" /><?php else: ?><?= h($o[0]) ?><?php endif; ?></li>
+					<?php endforeach; ?>
+				</ul>
 			</div>
 			<p class="source">Source: <a href="https://languagetechnology.org/impact/">SIL Language Technology impact dashboard</a> and <a href="https://languagetechnology.org/survey-results/">2026 Impact Survey</a> (765 responses). App installs are Android apps on Google Play; figures as of <?= h($impact_asof) ?>.</p>
 		</div>
