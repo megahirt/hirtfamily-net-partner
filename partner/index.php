@@ -77,8 +77,11 @@ foreach ([
 
 // Organizations that use these tools (sources: SIL App Catalogue, Paratext Alliance).
 // Drop a logo at images/orgs/<slug>.svg or .png and it replaces the name.
+// Wycliffe and SIL reuse the hero logos in images/.
 $orgs = [];
 foreach ([
+	['../wycliffe-logo', 'Wycliffe Bible Translators'],
+	['../sil-logo', 'SIL Global'],
 	['faith-comes-by-hearing', 'Faith Comes By Hearing'],
 	['biblica', 'Biblica'],
 	['united-bible-societies', 'United Bible Societies'],
@@ -314,6 +317,8 @@ foreach ([
 		.used-by ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px clamp(24px, 4vw, 44px); }
 		.used-by li { font-family: var(--serif); font-size: clamp(1.05rem, 1.8vw, 1.3rem); font-weight: 500; color: var(--ink); white-space: nowrap; }
 		.used-by img { display: block; height: 36px; width: auto; max-width: 160px; object-fit: contain; }
+		.used-by img[src$="wycliffe-logo.svg"] { filter: brightness(0); opacity: .85; }
+		@media (prefers-color-scheme: dark) { .used-by img[src$="wycliffe-logo.svg"] { filter: none; opacity: 1; } }
 		@media (max-width: 880px) { .impact-grid { grid-template-columns: 1fr; } }
 
 		/* Partner */
@@ -623,7 +628,7 @@ foreach ([
 				</div>
 			</div>
 			<div class="used-by">
-				<p>Organizations using these tools include</p>
+				<p>Organizations using our tools</p>
 				<ul>
 					<?php foreach ($orgs as $o): ?>
 					<li><?php if ($o[1]): ?><img src="<?= h($o[1]) ?>" alt="<?= h($o[0]) ?>" loading="lazy" /><?php else: ?><?= h($o[0]) ?><?php endif; ?></li>
