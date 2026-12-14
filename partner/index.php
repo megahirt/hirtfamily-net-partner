@@ -318,14 +318,14 @@ foreach ([
 		/* Join */
 		.join .box {
 			display: grid; grid-template-columns: 1fr; gap: 28px; justify-items: start;
-			background: var(--gold); color: var(--gold-ink); border-radius: var(--radius); padding: clamp(32px, 5vw, 56px);
+			background: var(--green); color: var(--green-ink); border-radius: var(--radius); padding: clamp(32px, 5vw, 56px);
 		}
 		.join h2 { color: inherit; }
 		.join h2 em { color: inherit; }
-		.join p { margin: 0; max-width: 58ch; color: color-mix(in srgb, var(--gold-ink) 88%, var(--gold)); }
-		.join .btn { background: var(--gold-ink); color: var(--gold); border-color: var(--gold-ink); }
+		.join p { margin: 0; max-width: 58ch; color: color-mix(in srgb, var(--green-ink) 88%, var(--green)); }
+		.join .btn { background: var(--green-ink); color: var(--green); border-color: var(--green-ink); }
 		.join .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 40px); align-items: stretch; }
-		/* The photo matches the purple box's size; its caption sits on the photo. */
+		/* The photo matches the green box's size; its caption sits on the photo. */
 		.join .side-photo { position: relative; }
 		.join .side-photo .frame { aspect-ratio: auto; height: 100%; min-height: 280px; }
 		.join .side-photo figcaption {
