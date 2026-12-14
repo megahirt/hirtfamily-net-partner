@@ -105,7 +105,7 @@ foreach ([
 			src: url("fonts/atkinson-hyperlegible-next-latin-ext.woff2") format("woff2");
 			unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 
-		/* Palette: white page, sage bands, the newsletter's deep green and plum. */
+		/* Palette: white page, sage bands, the newsletter's deep green, and harvest gold for voice. */
 		:root {
 			--bg: #ffffff;
 			--band: #edf2ee;
@@ -115,10 +115,10 @@ foreach ([
 			--line: #d5ded8;
 			--green: #2a5a49;
 			--green-ink: #ffffff;
-			--plum: #6b4461;
-			--plum-ink: #ffffff;
-			--plum-soft: #f4edf2;
-			--plum-line: #e5d6e0;
+			--gold: #7a5a14;
+			--gold-ink: #ffffff;
+			--gold-soft: #f7f1e3;
+			--gold-line: #eadfc4;
 			--radius: 12px;
 			--shadow: 0 2px 4px rgba(20, 40, 32, .05), 0 12px 28px -8px rgba(20, 40, 32, .12);
 			--serif: "Petrona", Georgia, serif;
@@ -135,10 +135,10 @@ foreach ([
 				--line: #2c3632;
 				--green: #8fc7b1;
 				--green-ink: #0e1f18;
-				--plum: #d9b0cd;
-				--plum-ink: #24121e;
-				--plum-soft: #251d23;
-				--plum-line: #3a2d37;
+				--gold: #e0c27a;
+				--gold-ink: #241a05;
+				--gold-soft: #262014;
+				--gold-line: #3d3420;
 				--shadow: 0 2px 4px rgba(0, 0, 0, .3), 0 12px 28px -8px rgba(0, 0, 0, .45);
 				color-scheme: dark;
 			}
@@ -152,15 +152,15 @@ foreach ([
 			font: 18px/1.6 var(--sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
 			caret-color: var(--green);
 		}
-		::selection { background: var(--plum); color: var(--plum-ink); }
+		::selection { background: var(--gold); color: var(--gold-ink); }
 		:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; border-radius: 4px; }
 		img { max-width: 100%; display: block; }
 		a { color: var(--green); text-decoration-thickness: 1px; text-underline-offset: .2em; }
 		a:hover { text-decoration-thickness: 2px; }
 		h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.1; margin: 0 0 .45em; letter-spacing: -.015em; text-wrap: balance; }
 		h1 { font-size: clamp(2.7rem, 6.4vw, 4.6rem); font-weight: 650; letter-spacing: -.025em; }
-		h1 em { font-style: normal; color: var(--plum); }
-		h2 em { font-style: italic; font-weight: 500; color: var(--plum); }
+		h1 em { font-style: normal; color: var(--gold); }
+		h2 em { font-style: italic; font-weight: 500; color: var(--gold); }
 		h2 { font-size: clamp(2rem, 4.2vw, 2.9rem); }
 		h3 { font-size: 1.45rem; }
 		p { margin: 0 0 1em; }
@@ -218,7 +218,7 @@ foreach ([
 		.person-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 		.person-photo.top img { object-position: center 15%; }
 		.person h3 { font-size: clamp(1.7rem, 3vw, 2.1rem); margin-bottom: .15em; }
-		.role { color: var(--plum); font-family: var(--serif); font-style: italic; font-size: 1.2rem; margin-bottom: .9em; }
+		.role { color: var(--gold); font-family: var(--serif); font-style: italic; font-size: 1.2rem; margin-bottom: .9em; }
 		.person .quote { font-family: var(--serif); font-style: italic; font-size: 1.15rem; color: var(--muted); }
 		.tools { color: var(--muted); font-size: .95rem; }
 		.tools a { color: var(--ink); font-weight: 600; text-decoration-color: var(--green); }
@@ -239,18 +239,18 @@ foreach ([
 		/* 2 Corinthians 3:2-3, closing Two roles */
 		.letter { margin: clamp(64px, 9vw, 104px) auto 0; max-width: 40ch; text-align: center; }
 		.letter blockquote { margin: 0; font-family: var(--serif); font-size: clamp(1.3rem, 2.4vw, 1.65rem); font-weight: 500; line-height: 1.45; text-wrap: balance; }
-		.letter blockquote em { color: var(--plum); }
+		.letter blockquote em { color: var(--gold); }
 		.letter figcaption { margin-top: 1em; color: var(--muted); font-size: .92rem; }
 
 		/* Why */
 		.why .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 64px); align-items: start; }
-		figure.voice { margin: 0 0 20px; padding: 28px 30px 24px; background: var(--plum-soft); border: 1px solid var(--plum-line); border-radius: var(--radius); }
+		figure.voice { margin: 0 0 20px; padding: 28px 30px 24px; background: var(--gold-soft); border: 1px solid var(--gold-line); border-radius: var(--radius); }
 		figure.voice blockquote { margin: 0; font-family: var(--serif); font-size: 1.3rem; line-height: 1.4; }
-		figure.voice blockquote::before { content: "\201C"; display: block; font-size: 3.4rem; line-height: .6; height: .35em; color: var(--plum); }
+		figure.voice blockquote::before { content: "\201C"; display: block; font-size: 3.4rem; line-height: .6; height: .35em; color: var(--gold); }
 		figure.voice figcaption { color: var(--muted); font-size: .92rem; margin-top: .9em; }
 		.verse { margin: 2em 0 0; }
 		.verse blockquote { margin: 0; font-family: var(--serif); font-size: 1.35rem; font-weight: 500; line-height: 1.4; text-wrap: balance; }
-		.verse blockquote em { color: var(--plum); }
+		.verse blockquote em { color: var(--gold); }
 		.verse figcaption { margin-top: .6em; color: var(--muted); font-size: .92rem; }
 		@media (max-width: 880px) { .why .wrap { grid-template-columns: 1fr; } }
 
@@ -282,8 +282,8 @@ foreach ([
 		.voices.rotating figure.voice.on { opacity: 1; visibility: visible; }
 		.dots { display: flex; gap: 6px; margin-top: 4px; }
 		.dots button { width: 28px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
-		.dots button::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--plum-line); transition: background .2s, transform .2s; }
-		.dots button[aria-current="true"]::before { background: var(--plum); transform: scale(1.2); }
+		.dots button::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--gold-line); transition: background .2s, transform .2s; }
+		.dots button[aria-current="true"]::before { background: var(--gold); transform: scale(1.2); }
 		.source { font-size: .85rem; color: var(--muted); margin-top: 28px; }
 		@media (max-width: 880px) { .impact-grid { grid-template-columns: 1fr; } }
 
@@ -301,7 +301,7 @@ foreach ([
 			.check { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 18px; }
 		}
 		.give-row { display: grid; grid-template-columns: 1fr 300px; gap: 24px; align-items: stretch; margin-top: clamp(40px, 6vw, 64px); }
-		.budget { background: var(--plum-soft); border: 1px solid var(--plum-line); border-radius: var(--radius); padding: 24px 26px; font-size: .9rem; line-height: 1.55; color: var(--muted); }
+		.budget { background: var(--gold-soft); border: 1px solid var(--gold-line); border-radius: var(--radius); padding: 24px 26px; font-size: .9rem; line-height: 1.55; color: var(--muted); }
 		.budget h3 { font-size: 1.15rem; color: var(--ink); margin-bottom: .6em; }
 		.budget p { margin: 0 0 .8em; }
 		.budget p:last-child { margin-bottom: 0; color: var(--ink); }
@@ -318,12 +318,12 @@ foreach ([
 		/* Join */
 		.join .box {
 			display: grid; grid-template-columns: 1fr; gap: 28px; justify-items: start;
-			background: var(--plum); color: var(--plum-ink); border-radius: var(--radius); padding: clamp(32px, 5vw, 56px);
+			background: var(--gold); color: var(--gold-ink); border-radius: var(--radius); padding: clamp(32px, 5vw, 56px);
 		}
 		.join h2 { color: inherit; }
 		.join h2 em { color: inherit; }
-		.join p { margin: 0; max-width: 58ch; color: color-mix(in srgb, var(--plum-ink) 88%, var(--plum)); }
-		.join .btn { background: var(--plum-ink); color: var(--plum); border-color: var(--plum-ink); }
+		.join p { margin: 0; max-width: 58ch; color: color-mix(in srgb, var(--gold-ink) 88%, var(--gold)); }
+		.join .btn { background: var(--gold-ink); color: var(--gold); border-color: var(--gold-ink); }
 		.join .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 40px); align-items: stretch; }
 		/* The photo matches the purple box's size; its caption sits on the photo. */
 		.join .side-photo { position: relative; }
@@ -409,7 +409,7 @@ foreach ([
 		/* Featured verse */
 		.verse-band { text-align: center; padding: clamp(65px, 9vw, 108px) 0; }
 		.verse-band blockquote { margin: 0 auto; max-width: 30ch; font-family: var(--serif); font-size: clamp(1.6rem, 3.6vw, 2.5rem); font-weight: 500; line-height: 1.3; letter-spacing: -.01em; text-wrap: balance; }
-		.verse-band blockquote em { color: var(--plum); }
+		.verse-band blockquote em { color: var(--gold); }
 		.verse-band cite { display: block; margin-top: 1.4em; font-style: normal; color: var(--muted); font-size: .95rem; letter-spacing: .02em; }
 
 		footer.site { padding: 40px 0 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: .92rem; }
